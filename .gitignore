@@ -1,0 +1,21 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Uploaded resumes and private documents
+backend/uploads/
+*.pdf
+*.docx
+
+# Secrets
+.env
+.env.*
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Git
+.git/
