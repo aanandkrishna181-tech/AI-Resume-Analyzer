@@ -28,7 +28,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/upload-resume",
+        "https://ai-resume-analyzer-api-dwce.onrender.com/api/upload-resume",
         {
           method: "POST",
           body: formData
@@ -66,7 +66,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/match-job",
+        "https://ai-resume-analyzer-api-dwce.onrender.com/api/match-job",
         {
           method: "POST",
           headers: {
