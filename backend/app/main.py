@@ -1,4 +1,4 @@
-
+﻿
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
@@ -10,7 +10,6 @@ from sklearn.metrics.pairwise import cosine_similarity
 import spacy
 import re
 import io
-import uuid
 
 app = FastAPI(
     title="AI Resume Analyzer",
@@ -64,8 +63,6 @@ EDUCATION_TERMS = [
     "Diploma", "PhD"
 ]
 
-UPLOAD_DIR = Path("uploads")
-UPLOAD_DIR.mkdir(exist_ok=True)
 
 MAX_FILE_SIZE = 5 * 1024 * 1024
 
@@ -182,10 +179,6 @@ async def upload_resume(file: UploadFile = File(...)):
             )
 
         analysis = analyze_resume(extracted_text)
-
-        saved_filename = f"{uuid.uuid4().hex}{extension}"
-        file_path = UPLOAD_DIR / saved_filename
-        file_path.write_bytes(contents)
 
         return {
             "message": "Resume analyzed successfully!",

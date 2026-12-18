@@ -1,7 +1,9 @@
-
+﻿
 import { useState } from "react";
 import { jsPDF } from "jspdf";
 import "./App.css";
+
+const API_URL = import.meta.env.VITE_API_URL || "https://ai-resume-analyzer-api-dwce.onrender.com";
 
 function App() {
   const [file, setFile] = useState(null);
@@ -28,7 +30,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "https://ai-resume-analyzer-api-dwce.onrender.com/api/upload-resume",
+        `${API_URL}/api/upload-resume`,
         {
           method: "POST",
           body: formData
@@ -66,7 +68,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "https://ai-resume-analyzer-api-dwce.onrender.com/api/match-job",
+        `${API_URL}/api/match-job`,
         {
           method: "POST",
           headers: {
