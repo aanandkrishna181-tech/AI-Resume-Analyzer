@@ -28,6 +28,7 @@ app.add_middleware(
         "http://127.0.0.1:5173",
         "http://127.0.0.1:5174",
         "https://ai-resume-analyzer-frontend-rwom.onrender.com",
+        "https://resume-match-ai.onrender.com",
         "https://aanandkrishna181-tech.github.io",
         "https://ai-resume-analyzer.onrender.com",
     ],
