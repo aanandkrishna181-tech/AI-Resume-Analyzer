@@ -29,7 +29,6 @@ app.add_middleware(
         "http://127.0.0.1:5174",
         "https://ai-resume-analyzer-frontend-rwom.onrender.com",
         "https://ai-resume-analyzer.onrender.com",
-        "https://YOUR-NEW-URL.onrender.com",
     ],
     allow_credentials=True,
     allow_methods=["*"],

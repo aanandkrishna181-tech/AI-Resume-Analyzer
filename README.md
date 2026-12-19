@@ -5,7 +5,7 @@
 Upload a resume (PDF or DOCX), get skills, contact details and education,
 then match it against a job description to see a score and missing skills.
 
-**Live demo:** https://YOUR-NEW-URL.onrender.com
+**Live demo:** https://ai-resume-analyzer.onrender.com
 (Free hosting sleeps, so the first load can take 30-60 seconds.)
 
 ## Tech stack
