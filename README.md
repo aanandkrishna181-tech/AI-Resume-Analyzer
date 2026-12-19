@@ -29,11 +29,12 @@ Frontend:
     npm install
     npm run dev
 
-## Run with Docker
+## Run with Docker Compose
 
-    cd backend
-    docker build -t resume-api .
-    docker run -p 8000:8000 resume-api
+    docker compose up --build
+
+- App: http://localhost:5173
+- API: http://localhost:8001/api/health
 
 ## API
 - GET  /api/health
