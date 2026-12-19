@@ -247,3 +247,9 @@ def match_job(request: JobMatchRequest):
         "keyword_gaps": keyword_gaps(resume_text, job_description),
         "message": "Job matching completed successfully"
     }
+
+
+# Prometheus metrics (available at /metrics)
+from prometheus_fastapi_instrumentator import Instrumentator
+
+Instrumentator().instrument(app).expose(app)

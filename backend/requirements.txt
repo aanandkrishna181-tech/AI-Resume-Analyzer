@@ -6,3 +6,4 @@ python-docx
 scikit-learn
 PyMuPDF
 spacy
+prometheus-fastapi-instrumentator

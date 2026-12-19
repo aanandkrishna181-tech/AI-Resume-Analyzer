@@ -56,3 +56,9 @@ def test_keyword_gaps_finds_missing_words():
         "We need Terraform and Terraform experience with Python.",
     )
     assert "terraform" in gaps
+
+def test_metrics_endpoint():
+    client.get("/api/health")
+    r = client.get("/metrics")
+    assert r.status_code == 200
+    assert "http_requests_total" in r.text
