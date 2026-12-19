@@ -34,3 +34,25 @@ def test_match_job_finds_skills():
     assert r.status_code == 200
     assert "python" in data["matched_skills"]
     assert "kubernetes" in data["missing_skills"]
+
+from app.ats import ats_check, keyword_gaps
+
+
+def test_ats_check_scores_a_good_resume():
+    text = (
+        "Jane Doe jane@example.com 9876543210\n"
+        "Skills\nPython Docker\n"
+        "Education\nBCA\n"
+        "Projects\nBuilt an API that cut time by 40%\n"
+        "github.com/jane " + "word " * 300
+    )
+    result = ats_check(text)
+    assert result["score"] >= 70
+
+
+def test_keyword_gaps_finds_missing_words():
+    gaps = keyword_gaps(
+        "I know Python.",
+        "We need Terraform and Terraform experience with Python.",
+    )
+    assert "terraform" in gaps

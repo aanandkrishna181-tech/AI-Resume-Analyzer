@@ -1,4 +1,4 @@
-﻿
+
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
@@ -10,6 +10,8 @@ from sklearn.metrics.pairwise import cosine_similarity
 import spacy
 import re
 import io
+from app.skills import SKILLS, CANONICAL
+from app.ats import ats_check, keyword_gaps
 
 app = FastAPI(
     title="AI Resume Analyzer",
@@ -36,19 +38,6 @@ app.add_middleware(
 nlp = spacy.blank("en")
 matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
 
-SKILLS = [
-    "Python", "Java", "JavaScript", "C++", "C#",
-    "SQL", "MySQL", "PostgreSQL", "MongoDB",
-    "HTML", "CSS", "React", "Node.js",
-    "Machine Learning", "Deep Learning",
-    "Artificial Intelligence", "NLP",
-    "TensorFlow", "PyTorch", "Scikit-learn",
-    "Data Science", "Data Analytics",
-    "AWS", "Azure", "Google Cloud",
-    "Docker", "Kubernetes", "Git",
-    "Linux", "FastAPI", "Django", "Flask",
-    "Power BI", "Excel", "Computer Vision"
-]
 
 skill_patterns = [nlp.make_doc(skill) for skill in SKILLS]
 matcher.add("SKILLS", skill_patterns)
@@ -101,10 +90,7 @@ def analyze_resume(text):
     doc = nlp(text)
     matches = matcher(doc)
 
-    detected_skills = sorted({
-        doc[start:end].text
-        for match_id, start, end in matches
-    })
+    detected_skills = sorted({CANONICAL.get(doc[start:end].text.lower(), doc[start:end].text) for match_id, start, end in matches})
 
     email_match = re.search(
         r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
@@ -185,7 +171,8 @@ async def upload_resume(file: UploadFile = File(...)):
             "filename": file.filename,
             "extracted_text": extracted_text,
             "character_count": len(extracted_text),
-            "analysis": analysis
+            "analysis": analysis,
+            "ats": ats_check(extracted_text)
         }
 
     except HTTPException:
@@ -257,5 +244,6 @@ def match_job(request: JobMatchRequest):
         "text_similarity_percentage": round(similarity_score, 2),
         "matched_skills": matched_skills,
         "missing_skills": missing_skills,
+        "keyword_gaps": keyword_gaps(resume_text, job_description),
         "message": "Job matching completed successfully"
     }

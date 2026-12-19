@@ -1,4 +1,4 @@
-﻿
+
 import { useState } from "react";
 import { jsPDF } from "jspdf";
 import "./App.css";
@@ -443,6 +443,32 @@ function App() {
           <h3>Experience</h3>
           <p>{analysis.analysis.experience}</p>
 
+          {analysis.ats && (
+            <>
+              <h3>ATS Compatibility</h3>
+              <div className="progress-item">
+                <div className="progress-heading">
+                  <span>ATS Score</span>
+                  <strong>{analysis.ats.score}%</strong>
+                </div>
+                <div className="progress-track">
+                  <div
+                    className="progress-fill skill-progress"
+                    style={{ width: `${getPercent(analysis.ats.score)}%` }}
+                  />
+                </div>
+              </div>
+              <ul>
+                {analysis.ats.checks.map((item) => (
+                  <li key={item.name}>
+                    {item.passed ? "Pass" : "Fix"}: {item.name}
+                    {!item.passed && item.tip ? " - " + item.tip : ""}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           <details>
             <summary>View Extracted Resume Text</summary>
             <pre>{analysis.extracted_text}</pre>
@@ -563,6 +589,19 @@ function App() {
               <p>No missing predefined skills detected.</p>
             )}
           </div>
+
+          {jobMatch.keyword_gaps && jobMatch.keyword_gaps.length > 0 && (
+            <>
+              <h3>Keywords To Add</h3>
+              <div className="skills">
+                {jobMatch.keyword_gaps.map((word) => (
+                  <span key={word} className="skill missing-skill">
+                    {word}
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
 
           <p className="match-note">
             Tip: Consider developing the missing skills to improve your
