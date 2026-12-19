@@ -36,6 +36,14 @@ Frontend:
 - App: http://localhost:5173
 - API: http://localhost:8001/api/health
 
+## Monitoring
+
+Prometheus and Grafana start together with docker compose.
+
+- Metrics: http://localhost:8001/metrics
+- Prometheus: http://localhost:9090
+- Grafana dashboard: http://localhost:3000/d/resume-api
+
 ## API
 - GET  /api/health
 - POST /api/upload-resume
